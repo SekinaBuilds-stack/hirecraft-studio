@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link"; // ← new
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api-client";
@@ -150,6 +151,13 @@ export default function DashboardPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="text-lg font-bold">Hirecraft</div>
           <div className="flex items-center gap-3 text-sm">
+            {/* ← new: link to the CV page */}
+            <Link
+              href="/dashboard/profile"
+              className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100"
+            >
+              My CV
+            </Link>
             <span className="text-slate-500">{user?.name ?? user?.email}</span>
             <button
               onClick={handleLogout}

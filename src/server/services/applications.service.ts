@@ -22,6 +22,7 @@ export function listApplications(userId: string, query: ListQuery) {
           }
         : {}),
     },
+    omit: { jobDescription: true, analysis: true }, 
     orderBy: { updatedAt: "desc" },
   });
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { STATUSES, STATUS_LABELS, type Application, type Status } from "@/lib/types";
-
+import Link from "next/link";
 type Props = {
   app: Application;
   onMove: (status: Status) => void;
@@ -37,6 +37,13 @@ export function ApplicationCard({ app, onMove, onEdit, onDelete }: Props) {
         <p className="mt-2 line-clamp-3 whitespace-pre-line text-xs text-slate-600">{app.notes}</p>
       )}
 
+      <Link
+        href={`/dashboard/applications/${app.id}`}
+        className="mt-2 inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+      >
+        ✨ AI Coach{app.analyzedAt ? " · analyzed" : ""}
+      </Link>
+      
       <div className="mt-3 flex items-center gap-2">
         <select
           aria-label="Move to status"
