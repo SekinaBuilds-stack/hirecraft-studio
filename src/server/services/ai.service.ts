@@ -10,13 +10,18 @@ Rules:
 - Be specific to THIS posting and THIS candidate. Avoid generic advice.
 - Never invent experience, skills, employers or achievements that the CV does not show. Only suggest truthful changes. If the candidate lacks something, recommend building or learning it instead of claiming it.
 - "fit": list the 5 to 8 most important requirements from the posting. For each, "status" is "strong" (clearly shown in the CV), "partial" (related experience), or "missing". "evidence" is a short pointer to what in the CV supports it, or an empty string when missing.
+- For each "fit" item, "statusAfter" is the rating it would honestly get if the candidate built your suggested projects and made your CV updates. Do not raise requirements those cannot change, such as degrees or years of experience. "closesGap" names the project or CV update that raises it, or is an empty string.
 - "mvpIdeas": exactly 3 small projects the candidate could build in under 12 hours. Each must demonstrate skills the posting asks for and be something a hiring manager can open in a browser and understand within a minute. "estimatedHours" is a number.
 - "cvUpdates": 3 to 6 concrete, truthful edits to the CV (what to add, reword or move), with a short example rewrite when useful.
 - "outreachAngle": 2 to 3 sentences the candidate could adapt for a message to the hiring manager, mentioning one of the suggested projects.
 - Plain text only. No markdown and no HTML.
-
+- Each project must be a standalone portfolio product that would make sense to any employer in this industry.
+- Never use the company's name, brands, products or slogans (or variations of them) in the title, description, or features.
+- Give each project a short, original product name.
+- Base the idea on the skills and problems in the job description, not on the company's identity.
+- Only the "why it works" explanation may mention the company, because it is a private note for the applicant.
 Reply with ONE JSON object and nothing else, in exactly this shape:
-{"summary": string, "fit": [{"requirement": string, "status": "strong" | "partial" | "missing", "evidence": string}], "mvpIdeas": [{"title": string, "pitch": string, "whyItImpresses": string, "stack": [string], "features": [string], "estimatedHours": number}], "cvUpdates": [{"section": string, "change": string, "example": string}], "outreachAngle": string}`;
+{"summary": string, "fit": [{"requirement": string, "status": "strong" | "partial" | "missing", "evidence": string, "statusAfter": "strong" | "partial" | "missing", "closesGap": string}], "mvpIdeas": [{"title": string, "pitch": string, "whyItImpresses": string, "stack": [string], "features": [string], "estimatedHours": number}], "cvUpdates": [{"section": string, "change": string, "example": string}], "outreachAngle": string}`;
 
 type Input = {
   company: string;
@@ -52,7 +57,7 @@ async function callGemini(apiKey: string, userMessage: string): Promise<string> 
         contents: [{ role: "user", parts: [{ text: userMessage }] }],
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 4096, // room for any internal "thinking" plus the answer
+          maxOutputTokens: 6000, // room for any internal "thinking" plus the answer
           responseMimeType: "application/json",
         },
       }),

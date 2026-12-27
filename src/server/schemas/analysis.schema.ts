@@ -23,6 +23,8 @@ export const analysisSchema = z.object({
         requirement: required,
         status: z.string().trim().toLowerCase().pipe(z.enum(["strong", "partial", "missing"])),
         evidence: loose,
+        statusAfter: z.string().trim().toLowerCase().pipe(z.enum(["strong", "partial", "missing"])).optional().catch(undefined),
+        closesGap: loose,
       }),
     )
     .transform((a) => a.slice(0, 10)),
