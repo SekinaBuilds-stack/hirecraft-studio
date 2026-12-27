@@ -1,7 +1,8 @@
 "use client";
 
-import { STATUSES, STATUS_LABELS, type Application, type Status } from "@/lib/types";
 import Link from "next/link";
+import type { Application, Status } from "@/lib/types";
+import { COLUMNS, LABELS } from "@/lib/status";
 type Props = {
   app: Application;
   onMove: (status: Status) => void;
@@ -51,11 +52,9 @@ export function ApplicationCard({ app, onMove, onEdit, onDelete }: Props) {
           onChange={(e) => onMove(e.target.value as Status)}
           className="min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs text-slate-700"
         >
-          {STATUSES.map((s) => (
-            <option key={s} value={s}>
-              {STATUS_LABELS[s]}
-            </option>
-          ))}
+         {(COLUMNS.includes(app.status) ? COLUMNS : [app.status, ...COLUMNS]).map((s) => (
+  <option key={s} value={s}>{LABELS[s]}</option>
+))}
         </select>
         <button onClick={onEdit} className="text-xs font-medium text-slate-600 hover:text-indigo-600">
           Edit

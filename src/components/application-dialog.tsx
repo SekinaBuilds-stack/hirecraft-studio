@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api-client";
-import { STATUSES, STATUS_LABELS, type Application, type Status } from "@/lib/types";
+import type { Application, Status } from "@/lib/types";
+import { COLUMNS, LABELS } from "@/lib/status";
 
 type FieldError = { field: string; message: string };
 
@@ -112,11 +113,9 @@ export function ApplicationDialog({ application, onClose, onSaved }: Props) {
           <label className="block text-sm font-medium">
             Status
             <select className={inputClass} value={form.status} onChange={set("status")}>
-              {STATUSES.map((s) => (
-                <option key={s} value={s}>
-                  {STATUS_LABELS[s]}
-                </option>
-              ))}
+             {(COLUMNS.includes(form.status) ? COLUMNS : [form.status, ...COLUMNS]).map((s) => (
+  <option key={s} value={s}>{LABELS[s]}</option>
+))}
             </select>
           </label>
           <label className="block text-sm font-medium">
