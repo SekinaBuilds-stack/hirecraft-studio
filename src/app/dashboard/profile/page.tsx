@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api-client";
+import CvUpload from "@/components/cv-upload";
 
 const MAX = 8000;
 
@@ -92,6 +93,7 @@ export default function ProfilePage() {
         </div>
 
         <form onSubmit={onSave} className="mt-4 space-y-3">
+         <CvUpload value={cv} onText={setCv} />
           <textarea
             value={cv}
             onChange={(e) => setCv(e.target.value)}

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api-client";
 import type { Analysis, Application, FitStatus } from "@/lib/types";
+import { fitScores } from "@/lib/fit";
 
 const FIT_STYLE: Record<FitStatus, string> = {
   strong: "bg-emerald-100 text-emerald-800",
@@ -112,7 +113,7 @@ export default function CoachPage() {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-slate-50 text-slate-700">
         <p>{notFound ? "Application not found." : error ?? "Something went wrong."}</p>
-        <Link href="/dashboard" className="text-indigo-600 hover:underline">
+        <Link href="/dashboard/board" className="text-indigo-600 hover:underline">
           ← Back to board
         </Link>
       </main>
@@ -120,11 +121,12 @@ export default function CoachPage() {
   }
 
   const analysis: Analysis | null = app.analysis ?? null;
-
+  const fit = (analysis?.fit ?? []) as { status: string; statusAfter?: string; closesGap?: string }[];
+  const scores = fitScores(fit.map((f) => ({ rating: f.status, ratingAfter: f.statusAfter })));
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-4xl px-4 py-8">
-        <Link href="/dashboard" className="text-sm text-indigo-600 hover:underline">
+        <Link href="/dashboard/board" className="text-sm text-indigo-600 hover:underline">
           ← Back to board
         </Link>
         <h1 className="mt-3 text-2xl font-bold">{app.role}</h1>
@@ -190,6 +192,12 @@ export default function CoachPage() {
 
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <h2 className="font-semibold">Fit check</h2>
+              {scores && (
+  <p className="mt-2 text-2xl font-bold">
+    Fit now: {scores.now}%
+    {fit.some((f) => f.statusAfter) && <> → After suggestions: {scores.potential}%</>}
+  </p>
+)}
               <ul className="mt-3 space-y-3">
                 {analysis.fit.map((f, i) => (
                   <li key={i} className="flex gap-3">
@@ -201,6 +209,7 @@ export default function CoachPage() {
                     <div className="text-sm">
                       <div className="font-medium text-slate-900">{f.requirement}</div>
                       {f.evidence && <div className="text-slate-500">{f.evidence}</div>}
+                      {fit[i].closesGap && <div className="text-indigo-700">To improve: {fit[i].closesGap}</div>}
                     </div>
                   </li>
                 ))}
