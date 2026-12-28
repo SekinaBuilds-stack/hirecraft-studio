@@ -43,7 +43,7 @@ function extractJson(raw: string): unknown {
   return JSON.parse(raw.slice(start, end + 1));
 }
 
-async function callGemini(apiKey: string, userMessage: string): Promise<string> {
+export async function callGemini(apiKey: string, userMessage: string, system = SYSTEM_PROMPT): Promise<string> {
   let res: Response;
   try {
     res = await fetch(ENDPOINT, {
@@ -53,7 +53,7 @@ async function callGemini(apiKey: string, userMessage: string): Promise<string> 
         "x-goog-api-key": apiKey, // in a header, so it never appears in URLs or logs
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: "user", parts: [{ text: userMessage }] }],
         generationConfig: {
           temperature: 0.4,
