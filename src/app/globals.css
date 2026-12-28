@@ -24,3 +24,37 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Galaxy dark theme */
+html { background: #0f0c29; color-scheme: dark; }
+body { background: transparent; color: #f8fafc; }
+
+body::before, body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 60%, #c4b5fd 50%, transparent 51%),
+    radial-gradient(2px 2px at 45% 80%, #fcd34d 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 15%, #fff 50%, transparent 51%);
+  background-size: 190px 190px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+body::after { background-size: 310px 310px; animation-delay: -1.5s; }
+@keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
+
+/* Let the stars show through page backgrounds */
+.min-h-screen { background-color: transparent; }
+
+/* Dark cards and text (the home page's tilted cards stay white) */
+.bg-white:not(.border-l-8), input, textarea, select { background-color: #1b1846; }
+input, textarea, select { color: #f8fafc; }
+.bg-slate-50:not(.min-h-screen), .bg-slate-100, .hover\:bg-slate-100:hover, .hover\:bg-slate-50:hover { background-color: #27225e; }
+.text-slate-900:not(.border-l-8), h1.text-\[\#1d1a4a\] { color: #f8fafc; }
+:is(.text-slate-700, .text-slate-600):not(.border-l-8 *) { color: #c7d2fe; }
+.text-slate-500, .text-slate-400 { color: #a5b4fc; }
+.text-indigo-600, .text-indigo-700 { color: #c4b5fd; }
+.text-rose-700, .text-rose-600 { color: #fda4af; }
+.bg-rose-50 { background-color: #4c1d3a; }
+.bg-indigo-50 { background-color: #312a75; }
+.border-slate-100, .border-slate-200, .border-slate-300 { border-color: #3b357a; }
+button.bg-\[\#1d1a4a\] { background-color: #6d28d9; }
