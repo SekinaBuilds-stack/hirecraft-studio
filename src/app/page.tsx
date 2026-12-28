@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FitTeaser from "@/components/fit-teaser";
 
 const preview = [
   { status: "Applied", role: "Frontend developer", color: "border-indigo-500", tilt: "lg:-rotate-2" },
@@ -24,7 +25,7 @@ export default function HomePage() {
         </header>
 
         <section className="grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
-          <div>
+          <div className="relative">
             <h1 className="text-4xl font-bold leading-tight sm:text-6xl">
               Your job search, finally in one place
             </h1>
@@ -37,6 +38,7 @@ export default function HomePage() {
             >
               Create your account
             </Link>
+            <FitTeaser />
           </div>
 
           <div aria-hidden="true" className="space-y-4 lg:pr-8">
