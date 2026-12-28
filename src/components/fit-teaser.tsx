@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import GalaxyHeader from "@/components/galaxy-header";
 
 export default function FitTeaser() {
   const [value, setValue] = useState(0);
