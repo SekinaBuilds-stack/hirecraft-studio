@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api-client";
 import type { Application } from "@/lib/types";
 import { COLORS, COLUMNS, LABELS } from "@/lib/status";
+import GalaxyHeader from "@/components/galaxy-header";
 
 export default function OverviewPage() {
   const router = useRouter();
@@ -46,13 +47,11 @@ export default function OverviewPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 text-slate-900 md:p-8">
-      <div className="rounded-2xl bg-[#1d1a4a] p-6 text-white md:p-8">
-        <h1 className="text-2xl font-bold">Welcome, {name}</h1>
-        <p className="mt-1 text-indigo-200">You&apos;re tracking {apps.length} job application{apps.length === 1 ? "" : "s"}.</p>
+      <GalaxyHeader title={`Welcome, ${name}`} text={`You're tracking ${apps.length} job application${apps.length === 1 ? "" : "s"}.`}>
         <Link href="/dashboard/board" className="mt-5 inline-block rounded-lg bg-amber-300 px-4 py-2 text-sm font-semibold text-[#1d1a4a]">
           Open job board
         </Link>
-      </div>
+      </GalaxyHeader>
 
       {needsCv && (
         <Link href="/dashboard/profile" className="block rounded-xl bg-amber-100 p-4 text-sm font-medium text-amber-900">
