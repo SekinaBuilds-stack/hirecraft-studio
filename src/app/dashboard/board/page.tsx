@@ -7,6 +7,7 @@ import type { Application, Status } from "@/lib/types";
 import { COLORS, COLUMNS, LABELS } from "@/lib/status";
 import { ApplicationCard } from "@/components/application-card";
 import { ApplicationDialog } from "@/components/application-dialog";
+import GalaxyHeader from "@/components/galaxy-header";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -92,29 +93,23 @@ export default function DashboardPage() {
 
   return (
     <div className="p-4 text-slate-900 md:p-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-[#1d1a4a]">Your job board</h1>
-          <p className="text-sm text-slate-600">
-            {name}, you have {apps.length} total, {count("INTERVIEW")} in review and {count("OFFER")} accepted.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <input
-            type="search"
-            aria-label="Search company or role"
-            placeholder="Search company or role"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-60 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-          />
-          <button
-            onClick={() => setDialog({ open: true, app: null })}
-            className="rounded-lg bg-[#1d1a4a] px-4 py-2 text-sm font-medium text-white hover:bg-indigo-900"
-          >
-            Add application
-          </button>
-        </div>
+      <GalaxyHeader title="Your job board" text={`${name}, you have ${apps.length} total, ${count("INTERVIEW")} in review and ${count("OFFER")} accepted.`} />
+
+      <div className="mb-6 flex flex-wrap justify-end gap-2">
+        <input
+          type="search"
+          aria-label="Search company or role"
+          placeholder="Search company or role"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="w-60 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+        />
+        <button
+          onClick={() => setDialog({ open: true, app: null })}
+          className="rounded-lg bg-[#1d1a4a] px-4 py-2 text-sm font-medium text-white hover:bg-indigo-900"
+        >
+          Add application
+        </button>
       </div>
 
       <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">

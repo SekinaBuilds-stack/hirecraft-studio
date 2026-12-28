@@ -4,7 +4,7 @@ const stars = (size: number) => ({
   backgroundSize: `${size}px ${size}px`,
 });
 
-export default function GalaxyHeader({ title, text }: { title: string; text: string }) {
+export default function GalaxyHeader({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
   return (
     <div className="relative mb-6 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#6d28d9] px-6 py-12 text-white shadow-xl">
       <div aria-hidden="true" className="absolute inset-0 motion-safe:animate-pulse" style={stars(130)} />
@@ -13,6 +13,7 @@ export default function GalaxyHeader({ title, text }: { title: string; text: str
       <div className="relative">
         <h1 className="text-3xl font-bold">{title}</h1>
         <p className="mt-2 text-indigo-100">{text}</p>
+        {children}
       </div>
     </div>
   );
