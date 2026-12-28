@@ -8,6 +8,9 @@ const links = [
   { href: "/dashboard", label: "Overview", icon: "M4 11l8-7 8 7v9H4z" },
   { href: "/dashboard/board", label: "Job board", icon: "M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z" },
   { href: "/dashboard/profile", label: "My CV", icon: "M6 3h9l4 4v14H6zM9 11h7M9 15h7" },
+  { href: "/dashboard/fit", label: "Fit check", icon: "M4 12l5 5L20 6" },
+  { href: "/dashboard/follow-ups", label: "Follow-ups", icon: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" },
+  { href: "/dashboard/interview", label: "Interview prep", icon: "M4 5h16v11H9l-5 4z" },
 ];
 
 function Icon({ d }: { d: string }) {
