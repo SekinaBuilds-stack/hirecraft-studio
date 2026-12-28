@@ -11,11 +11,14 @@ const links = [
   { href: "/dashboard/fit", label: "Fit check", icon: "M4 12l5 5L20 6" },
   { href: "/dashboard/follow-ups", label: "Follow-ups", icon: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" },
   { href: "/dashboard/interview", label: "Interview prep", icon: "M4 5h16v11H9l-5 4z" },
+  { href: "/dashboard/help", label: "Help", icon: "M9 9a3 3 0 115 2c-1 1-2 1-2 3M12 18h.01" },
 ];
+
+const MENU = "M4 6h16M4 12h16M4 18h16";
 
 function Icon({ d }: { d: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={d} />
     </svg>
   );
@@ -36,35 +39,35 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const item = "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-amber-300";
 
   return (
-    <div className="min-h-screen bg-slate-50 md:flex">
-      <header className="flex items-center justify-between bg-[#1d1a4a] px-4 py-3 text-white md:hidden">
-        <span className="font-bold">Hirecraft</span>
-        <button onClick={() => setOpen(!open)} aria-expanded={open} className="rounded px-2 py-1 text-sm">
-          {open ? "Close" : "Menu"}
+    <div className="min-h-screen md:flex">
+      <header className="sticky top-0 z-30 flex items-center gap-3 bg-[#1d1a4a] px-3 py-2 text-white md:hidden">
+        <button onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="rounded-lg p-2">
+          <Icon d={MENU} />
         </button>
+        <span className="font-bold">Hirecraft</span>
       </header>
 
+      {open && <div onClick={() => setOpen(false)} aria-hidden="true" className="fixed inset-0 z-40 bg-black/60 md:hidden" />}
+
       <aside
-        className={`${open ? "flex" : "hidden"} flex-col gap-1 bg-[#1d1a4a] p-3 text-indigo-100 md:sticky md:top-0 md:flex md:h-screen md:shrink-0 ${collapsed ? "md:w-[4.5rem]" : "md:w-60"}`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col gap-1 overflow-y-auto bg-[#1d1a4a] p-3 text-indigo-100 transition-all duration-300 md:visible md:sticky md:top-0 md:h-screen md:shrink-0 md:translate-x-0 ${open ? "visible translate-x-0" : "invisible -translate-x-full"} ${collapsed ? "md:w-[4.5rem]" : "md:w-60"}`}
       >
-        <div className="mb-6 hidden items-center justify-between px-1 md:flex">
-          {!collapsed && <span className="text-lg font-bold text-white">Hirecraft</span>}
-          <button
-            onClick={() => setCollapsed(!collapsed)}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="rounded-lg p-2 hover:bg-white/10"
-          >
-            <Icon d="M4 6h16M4 12h16M4 18h16" />
+        <div className="mb-6 flex items-center justify-between px-1">
+          <span className={`text-lg font-bold text-white ${collapsed ? "md:hidden" : ""}`}>Hirecraft</span>
+          <button onClick={() => setOpen(false)} aria-label="Close menu" className="rounded-lg p-2 md:hidden">
+            <Icon d="M6 6l12 12M18 6L6 18" />
+          </button>
+          <button onClick={() => setCollapsed(!collapsed)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="hidden rounded-lg p-2 hover:bg-white/10 md:block">
+            <Icon d={MENU} />
           </button>
         </div>
 
         <nav className="flex flex-col gap-1">
           {links.map((l) => {
-           const active =
-  l.href === "/dashboard"
-    ? pathname === l.href
-    : pathname.startsWith(l.href) ||
-      (l.href === "/dashboard/board" && pathname.startsWith("/dashboard/applications"));
+            const active =
+              l.href === "/dashboard"
+                ? pathname === l.href
+                : pathname.startsWith(l.href) || (l.href === "/dashboard/board" && pathname.startsWith("/dashboard/applications"));
             return (
               <Link
                 key={l.href}

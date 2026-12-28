@@ -2,9 +2,9 @@ import Link from "next/link";
 import FitTeaser from "@/components/fit-teaser";
 
 const preview = [
-  { status: "Applied", role: "Frontend developer", color: "border-indigo-500", tilt: "lg:-rotate-2" },
-  { status: "Review in progress", role: "Full-stack developer", color: "border-amber-400", tilt: "lg:translate-x-8 lg:rotate-1" },
-  { status: "Accepted", role: "Junior software engineer", color: "border-emerald-500", tilt: "lg:-rotate-1" },
+  { status: "Applied", role: "Frontend developer", color: "border-indigo-500", tilt: "-rotate-2" },
+  { status: "Review in progress", role: "Full-stack developer", color: "border-amber-400", tilt: "translate-x-2 rotate-1 lg:translate-x-8" },
+  { status: "Accepted", role: "Junior software engineer", color: "border-emerald-500", tilt: "-rotate-1" },
 ];
 
 const features = [
