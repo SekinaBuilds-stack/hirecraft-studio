@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -58,3 +59,6 @@ input, textarea, select { color: #f8fafc; }
 .bg-indigo-50 { background-color: #312a75; }
 .border-slate-100, .border-slate-200, .border-slate-300 { border-color: #3b357a; }
 button.bg-\[\#1d1a4a\] { background-color: #6d28d9; }
+body, button, input, select, textarea, .font-mono {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
